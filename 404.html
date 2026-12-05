@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="en" data-theme="light" class="bg-base-200">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        (() => {
+            const preference = localStorage.getItem("site-theme");
+            const validPreference = ["light", "dark", "system"].includes(preference) ? preference : "light";
+            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = validPreference === "system" ? systemTheme : validPreference;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="404 - Page not found. Return to Seddike Tanvir's personal website.">
+    <title>404 - Page Not Found | Seddike Tanvir</title>
+    <link rel="icon" href="https://tanvirseddike.pro.bd/assets/files/st-03-fav.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="./assets/css/site.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-gradient-to-br from-base-200 via-base-200 to-base-300 text-base-content">
+
+    <header class="navbar mx-auto mt-4 grid w-full max-w-[90vw] grid-cols-[1fr_auto_auto] items-center rounded-xl border border-base-content/10 bg-base-100 px-2 shadow-xl sm:px-4">
+        <div class="navbar-start min-w-0 w-auto flex-none">
+            <a href="./" class="truncate text-sm font-bold sm:text-xl">
+                <img src="https://tanvirseddike.pro.bd/assets/files/st-03-fav.png" alt="" class="mr-1 inline-block h-6 w-6 rounded-full object-contain align-middle sm:mr-2">
+                Seddike Tanvir
+            </a>
+        </div>
+
+        <details class="theme-menu dropdown dropdown-center relative z-50 justify-self-center">
+            <summary class="btn btn-sm list-none gap-2 rounded-full border border-base-content/15 bg-base-100 px-3 shadow-md" aria-label="Change theme">
+                <i class="theme-current-icon fa-solid fa-sun text-amber-500" aria-hidden="true"></i>
+                <span data-theme-label>Light</span>
+                <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+            </summary>
+            <ul class="dropdown-content menu z-50 mt-3 w-44 rounded-2xl border border-base-content/15 bg-base-100 p-2 shadow-xl">
+                <li><button type="button" class="theme-option flex items-center gap-3 rounded-xl px-3 py-2 text-sm" data-theme-option="light"><i class="fa-solid fa-sun text-amber-500" aria-hidden="true"></i><span>Light</span><i class="theme-check fa-solid fa-check ml-auto hidden" aria-hidden="true"></i></button></li>
+                <li><button type="button" class="theme-option flex items-center gap-3 rounded-xl px-3 py-2 text-sm" data-theme-option="dark"><i class="fa-solid fa-moon text-indigo-400" aria-hidden="true"></i><span>Dark</span><i class="theme-check fa-solid fa-check ml-auto hidden" aria-hidden="true"></i></button></li>
+                <li><button type="button" class="theme-option flex items-center gap-3 rounded-xl px-3 py-2 text-sm" data-theme-option="system"><i class="fa-solid fa-desktop text-primary" aria-hidden="true"></i><span>System</span><i class="theme-check fa-solid fa-check ml-auto hidden" aria-hidden="true"></i></button></li>
+            </ul>
+        </details>
+
+        <nav class="navbar-end ml-0 w-auto flex-none justify-self-end">
+            <a href="./" class="btn btn-ghost btn-sm rounded-full">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="hidden sm:inline">Home</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="flex flex-1 items-center justify-center px-4 py-12">
+        <section class="w-full max-w-xl rounded-2xl border border-base-content/10 bg-base-100 p-8 text-center shadow-xl sm:p-12">
+
+            <div class="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <i class="fa-solid fa-file-circle-question text-3xl" aria-hidden="true"></i>
+            </div>
+
+            <p class="font-semibold uppercase tracking-widest text-primary">Page Not Found</p>
+
+            <h1 class="my-3 text-8xl font-extrabold tracking-tight text-primary sm:text-9xl">
+                404
+            </h1>
+
+            <h2 class="text-2xl font-bold sm:text-3xl">
+                Oops! Lost your way?
+            </h2>
+
+            <p class="mx-auto mt-4 max-w-md text-base-content/70">
+                The page you're looking for doesn't exist, has been moved, or is temporarily unavailable.
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a href="./" class="btn btn-primary">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    Back to Home
+                </a>
+                <button type="button" onclick="history.back()" class="btn btn-outline">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Go Back
+                </button>
+            </div>
+
+            <div class="mt-8 border-t border-base-content/10 pt-5">
+                <p class="text-sm text-base-content/60">
+                    <i class="fa-solid fa-code mr-1" aria-hidden="true"></i>
+                    Seddike Tanvir · Front-end Web Developer
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="p-5 text-center">
+        <p class="text-sm text-base-content/60">
+            &copy; <span id="currentYear"></span> Seddike Tanvir. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        const themePreferenceKey = "site-theme";
+        const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeOptions = document.querySelectorAll("[data-theme-option]");
+        const themeLabels = document.querySelectorAll("[data-theme-label]");
+        const themeMenus = document.querySelectorAll(".theme-menu");
+        const validThemePreferences = ["light", "dark", "system"];
+        let themePreference = localStorage.getItem(themePreferenceKey);
+
+        if (!validThemePreferences.includes(themePreference)) {
+            themePreference = "light";
+        }
+
+        function applyTheme() {
+            const resolvedTheme = themePreference === "system"
+                ? (systemThemeQuery.matches ? "dark" : "light")
+                : themePreference;
+
+            const themeIcons = {
+                light: ["fa-sun", "text-amber-500"],
+                dark: ["fa-moon", "text-indigo-400"],
+                system: ["fa-desktop", "text-primary"]
+            };
+
+            document.documentElement.dataset.theme = resolvedTheme;
+
+            themeLabels.forEach((label) => {
+                label.textContent = themePreference.charAt(0).toUpperCase() + themePreference.slice(1);
+            });
+
+            document.querySelectorAll(".theme-current-icon").forEach((icon) => {
+                icon.classList.remove(
+                    "fa-sun", "fa-moon", "fa-desktop",
+                    "text-amber-500", "text-indigo-400", "text-primary"
+                );
+
+                icon.classList.add(...themeIcons[themePreference]);
+            });
+
+            themeOptions.forEach((option) => {
+                const isSelected = option.dataset.themeOption === themePreference;
+                const checkmark = option.querySelector(".theme-check");
+
+                option.classList.toggle("bg-base-200", isSelected);
+                option.classList.toggle("font-semibold", isSelected);
+                option.setAttribute("aria-pressed", String(isSelected));
+                checkmark.classList.toggle("hidden", !isSelected);
+            });
+        }
+
+        themeOptions.forEach((option) => {
+            option.addEventListener("click", () => {
+                themePreference = option.dataset.themeOption;
+                localStorage.setItem(themePreferenceKey, themePreference);
+                applyTheme();
+
+                themeMenus.forEach((menu) => {
+                    menu.open = false;
+                });
+            });
+        });
+
+        systemThemeQuery.addEventListener("change", () => {
+            if (themePreference === "system") {
+                applyTheme();
+            }
+        });
+
+        applyTheme();
+
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
