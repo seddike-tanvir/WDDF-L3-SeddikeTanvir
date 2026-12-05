@@ -1,0 +1,23 @@
+html[data-theme="dark"] body {
+    background-color: oklch(var(--b2));
+    background-image: none;
+}
+
+.glass {
+    background-color: oklch(var(--b1) / 0.72);
+    background-image: none;
+    border: 1px solid oklch(var(--bc) / 0.12);
+    backdrop-filter: blur(12px) saturate(115%);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+}
+
+.glass::before,
+.glass::after {
+    content: none;
+    display: none;
+}
+
+html[data-theme="dark"] .glass {
+    background-color: oklch(var(--b1) / 0.78);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}

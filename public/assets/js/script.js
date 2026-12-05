@@ -1,11 +1,13 @@
 const themePreferenceKey = "site-theme";
 const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const themeSwitchers = document.querySelectorAll(".theme-switcher");
+const themeOptions = document.querySelectorAll("[data-theme-option]");
+const themeLabels = document.querySelectorAll("[data-theme-label]");
+const themeMenus = document.querySelectorAll(".theme-menu");
 const validThemePreferences = ["light", "dark", "system"];
 let themePreference = localStorage.getItem(themePreferenceKey);
 
 if (!validThemePreferences.includes(themePreference)) {
-    themePreference = "system";
+    themePreference = "light";
 }
 
 function applyTheme() {
@@ -14,16 +16,28 @@ function applyTheme() {
         : themePreference;
 
     document.documentElement.dataset.theme = resolvedTheme;
-    themeSwitchers.forEach((switcher) => {
-        switcher.value = themePreference;
+    themeLabels.forEach((label) => {
+        label.textContent = themePreference.charAt(0).toUpperCase() + themePreference.slice(1);
+    });
+    themeOptions.forEach((option) => {
+        const isSelected = option.dataset.themeOption === themePreference;
+        const checkmark = option.querySelector(".theme-check");
+
+        option.classList.toggle("bg-base-200", isSelected);
+        option.classList.toggle("font-semibold", isSelected);
+        option.setAttribute("aria-pressed", String(isSelected));
+        checkmark.classList.toggle("hidden", !isSelected);
     });
 }
 
-themeSwitchers.forEach((switcher) => {
-    switcher.addEventListener("change", () => {
-        themePreference = switcher.value;
+themeOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+        themePreference = option.dataset.themeOption;
         localStorage.setItem(themePreferenceKey, themePreference);
         applyTheme();
+        themeMenus.forEach((menu) => {
+            menu.open = false;
+        });
     });
 });
 
